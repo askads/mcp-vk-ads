@@ -7,6 +7,72 @@
 
 ## [Unreleased]
 
+## [1.8.4] - 2026-11-21
+
+### Исправлено
+
+- Инструкция `start_login` описывала несуществующий порядок действий. Ссылка вела на
+  `ads.vk.com/hq/settings/access` — это страница OAuth-согласия, а не раздел с ключами; теперь
+  `https://ads.vk.ru/hq/settings` («Настройки → Общие → Доступ к API»). Вместо «создайте
+  приложение» — «Запросить доступ к API»: приложений в кабинете нет.
+- Добавлено предупреждение, что `client_secret` кабинет показывает только 10 минут после
+  запроса доступа и повторно не выдаёт; при утере — поддержка API VK Рекламы (`ads_api@vk.team`).
+  Убран совет запрашивать сам раздел у поддержки: доступ пользователь запрашивает сам.
+
+## [1.8.3] - 2026-11-01
+
+### Исправлено
+
+- Текст ошибки VK Ads передаёт тело ответа любой формы без скобок: `code: message`, плоские
+  `field: msg`, у HTML-страницы — её заголовок, пустое тело — `(пустое тело ответа)`. Раньше
+  выжимка телеметрии обрезалась на первой `[` или `{` и доходила только до `HTTP 403`. Коды
+  больше не в квадратных скобках.
+- К ответу 403 добавлена подсказка: вход через `finish_login` открывает только собственный
+  кабинет, для кабинета клиента агентства нужен токен `agency_client_credentials` в `VK_ADS_TOKEN`.
+
+### Удалено
+
+- `plugin/` — Claude- и Cursor-плагин со скиллом `vk-ads-audit`. Плагины живут отдельно от
+  MCP-сервера (маркетплейс `askads/claude-plugins`), а этот был закреплён на точной версии
+  npm-пакета и обновлялся вручную с каждым релизом.
+
+## [1.8.2] - 2026-10-31
+
+### Fixed
+
+- Telemetry: when the error excerpt finds nothing, the server's own error classes
+  (`AuthRequiredError`, `AbortError`, …) send their class name, never the message; a plain `Error`
+  and system errors send nothing. Node errors with a `code`, `errno` or `syscall` send only their type
+  and code. Such failures used to arrive with no text.
+
+## [Unreleased]
+
+## [1.8.1] — 2026-10-31
+
+### Исправлено
+
+- Телеметрия: исход ошибки определяется сначала по коду API в начале сообщения, а текстовые
+  шаблоны применяются, только если кода нет. Ошибка 8000 со списком полей, где есть
+  `ForbiddenPlatform`, считалась отказом в доступе.
+- Телеметрия: сетевой сбой `fetch failed` считается ошибкой сети или таймаутом, а не багом
+  сервера.
+
+## [1.8.0] — 2026-10-30
+
+### Изменено
+
+- Телеметрия: событие `tool_call` теперь отправляется по завершении вызова и несёт его исход: `ok`
+  или категорию ошибки (`error_auth`, `error_invalid_request` и т. д.). При ошибке к нему
+  добавляется фрагмент текста ошибки до 200 символов: HTTP-статус, код и сообщение API, текст
+  отказа самого сервера или тип и первая строка ошибки в его коде. E-mail, адреса, токены, числа
+  от 4 цифр и текст в кавычках заменяются на «#». Если в тексте ошибки есть значение из запроса,
+  оно тоже может попасть во фрагмент. Отключение прежнее: `ASKADS_TELEMETRY=0`.
+
+### Исправлено
+
+- Телеметрия не может изменить результат вызова: если разбор исхода падает, клиент получает ровно
+  то, что вернул инструмент.
+
 ## [1.7.0] — 2026-10-26
 
 ### Добавлено
@@ -245,7 +311,12 @@
   и lifecycle-действия (activate/stop/delete), статистика, справочники (регионы),
   `raw_request` (escape hatch на любой эндпойнт), пагинация (offset + авто по offset/count).
 
-[Unreleased]: https://github.com/askads/mcp-vk-ads/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/askads/mcp-vk-ads/compare/v1.8.4...HEAD
+[1.8.4]: https://github.com/askads/mcp-vk-ads/compare/v1.8.3...v1.8.4
+[1.8.3]: https://github.com/askads/mcp-vk-ads/compare/v1.8.2...v1.8.3
+[1.8.2]: https://github.com/askads/mcp-vk-ads/compare/v1.8.1...v1.8.2
+[1.8.1]: https://github.com/askads/mcp-vk-ads/compare/v1.8.0...v1.8.1
+[1.8.0]: https://github.com/askads/mcp-vk-ads/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/askads/mcp-vk-ads/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/askads/mcp-vk-ads/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/askads/mcp-vk-ads/compare/v1.5.1...v1.6.0

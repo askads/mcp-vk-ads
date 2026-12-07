@@ -24,20 +24,22 @@
 ```bash
 brew install mcp-publisher            # или бинарь из релизов modelcontextprotocol/registry
 mcp-publisher logout                  # login поверх живого токена его не перевыпустит
-mcp-publisher login github --token "$(gh auth token)"   # НЕ голый login — см. ниже
+mcp-publisher login github            # токен из MCP_GITHUB_TOKEN — см. ниже
 mcp-publisher publish                 # из корня репозитория (где лежит server.json)
 ```
 
-> ⚠️ **Вход именно по токену, а не через device-flow.** `mcp-publisher login github` без
-> `--token` авторизует OAuth-приложение реестра, а организация с политикой «Only approved
-> applications can access data» такому приложению не видна — реестр получает пустой список
-> организаций и отвечает `403 Forbidden: You have permission to publish:
-> io.github.<личный-логин>/*`. Токен `gh` уже имеет scope `read:org` и организацию видит.
+> ⚠️ **Вход по classic PAT из `MCP_GITHUB_TOKEN`.** `mcp-publisher login github` берёт токен из
+> этой переменной. Нужен classic personal access token (`ghp_…`) только со scope `read:org`,
+> выпущенный владельцем (Owner) организации `askads`: `io.github.askads/*` реестр выдаёт только
+> владельцам организации (скрытое членство подходит). В отличие от `--token`, переменная
+> окружения не оставляет токен в argv и истории shell.
 >
-> Опознаётся по самому тексту 403: в нём перечислены доступные namespace. Если там **только
-> личный** `io.github.<логин>/*` и ни одной организации — дело в способе входа. Публичность
-> членства (`gh api -X PUT /orgs/<орг>/public_members/<логин>`) необходима, но её одной мало;
-> проверить: `curl -s https://api.github.com/users/<логин>/orgs` должен показывать организацию.
+> - С 2026-12-06 реестр принимает только токены `ghp_…` и `github_pat_…`
+>   ([GHSA-gffq-g4jm-4rph](https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-gffq-g4jm-4rph)):
+>   `gh auth token` (`gho_…`) теперь получает `401 … This type of token is not accepted`.
+> - Без переменной `login github` запускает device-flow, который не видит организаций
+>   ([registry#1468](https://github.com/modelcontextprotocol/registry/issues/1468)) и выдаёт только личный
+>   namespace: `publish` падает с `403 Forbidden: You have permission to publish: io.github.<логин>/*`.
 
 ### Обновление при новом релизе
 
