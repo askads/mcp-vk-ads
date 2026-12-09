@@ -13,11 +13,17 @@
 
 ## Видео: подключение за минуту
 
-Клик по превью открывает видео со звуком. Данные в роликах демонстрационные.
+Клик по превью открывает видео. Данные в роликах для Claude Code и Codex демонстрационные.
 
 | Claude Code | Codex |
 |---|---|
 | [![Подключение в Claude Code](https://share.gistrec.cloud/askads-mcp/terminal-vk-ads-claude.gif)](https://share.gistrec.cloud/askads-mcp/terminal-vk-ads-claude.mp4) | [![Подключение в Codex](https://share.gistrec.cloud/askads-mcp/terminal-vk-ads-codex.gif)](https://share.gistrec.cloud/askads-mcp/terminal-vk-ads-codex.mp4) |
+
+По URL в браузере — коннектор AskAds для VK Рекламы (только чтение, видео без звука):
+
+| ChatGPT | Claude |
+|---|---|
+| [![Подключение в ChatGPT](https://share.gistrec.cloud/askads-mcp/web-chatgpt-vk.gif)](https://share.gistrec.cloud/askads-mcp/web-chatgpt-vk.mp4) | [![Подключение в Claude](https://share.gistrec.cloud/askads-mcp/web-claude-vk.gif)](https://share.gistrec.cloud/askads-mcp/web-claude-vk.mp4) |
 
 Все видео на одной странице: [share.gistrec.cloud/askads-mcp](https://share.gistrec.cloud/askads-mcp/index.html).
 
@@ -147,6 +153,17 @@ claude mcp list
 [Документация VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
 
 </details>
+
+### Только чтение без установки — по URL
+
+Без Node.js и `npx`: удалённый сервер Ask Ads подключается в приложениях, которые поддерживают MCP по URL. Доступ к API получать не нужно: при подключении откроется страница Ask Ads — войдите, подключите кабинет VK Рекламы и разрешите доступ. Этот вариант только для чтения — кампании, статистика, баланс и статусы; изменить рекламу через него нельзя.
+
+| Приложение | Где добавить | URL сервера |
+|---|---|---|
+| ChatGPT | **Плагины → Добавить → Пользовательский сервер MCP** | `https://mcp.askads.ru/vk` |
+| Claude | **Plugins → Add → Add custom connector** | `https://mcp.askads.ru/vk` |
+
+Пошагово — в [видео выше](#видео-подключение-за-минуту).
 
 ## Подключение кабинета
 
