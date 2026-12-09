@@ -13,17 +13,17 @@
 
 ## Видео: подключение за минуту
 
-Клик по превью открывает видео. Данные в роликах для Claude Code и Codex демонстрационные.
+Клик по превью открывает видео со звуком. Данные в роликах для Claude Code и Codex демонстрационные.
 
 | Claude Code | Codex |
 |---|---|
 | [![Подключение в Claude Code](https://share.gistrec.cloud/askads-mcp/terminal-vk-ads-claude.gif)](https://share.gistrec.cloud/askads-mcp/terminal-vk-ads-claude.mp4) | [![Подключение в Codex](https://share.gistrec.cloud/askads-mcp/terminal-vk-ads-codex.gif)](https://share.gistrec.cloud/askads-mcp/terminal-vk-ads-codex.mp4) |
 
-По URL в браузере — коннектор AskAds для VK Рекламы (только чтение, видео без звука):
+По URL в браузере — коннектор AskAds для VK Рекламы (только чтение):
 
 | ChatGPT | Claude |
 |---|---|
-| [![Подключение в ChatGPT](https://share.gistrec.cloud/askads-mcp/web-chatgpt-vk.gif)](https://share.gistrec.cloud/askads-mcp/web-chatgpt-vk.mp4) | [![Подключение в Claude](https://share.gistrec.cloud/askads-mcp/web-claude-vk.gif)](https://share.gistrec.cloud/askads-mcp/web-claude-vk.mp4) |
+| [![Подключение в ChatGPT](https://share.gistrec.cloud/askads-mcp/web-chatgpt-vk.gif?v=2)](https://share.gistrec.cloud/askads-mcp/web-chatgpt-vk.mp4) | [![Подключение в Claude](https://share.gistrec.cloud/askads-mcp/web-claude-vk.gif?v=2)](https://share.gistrec.cloud/askads-mcp/web-claude-vk.mp4) |
 
 Все видео на одной странице: [share.gistrec.cloud/askads-mcp](https://share.gistrec.cloud/askads-mcp/index.html).
 
