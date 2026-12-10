@@ -95,7 +95,7 @@ Node.js, `client_id` и `client_secret` не нужны. Отключить до
 codex mcp add vk-ads -- npx -y mcp-vk-ads@latest
 ```
 
-Проверить подключение: `codex mcp list`. В приложении Codex сервер добавляется в **Settings → Plugins → MCP servers → Add server** с командой `npx -y mcp-vk-ads@latest`; переменные окружения не нужны.
+Проверить подключение: `codex mcp list`. В приложении Codex: **Settings → Plugins → MCP servers → Add server**, имя `vk-ads`, команда `npx`, аргументы `-y mcp-vk-ads@latest`; переменные окружения не нужны.
 
 [Официальная инструкция Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 
