@@ -7,6 +7,13 @@
 
 ## [Unreleased]
 
+## [1.8.5] - 2026-12-27
+
+### Исправлено
+
+- Описание `get_balance` говорило, что поле баланса «не подтверждено на живом кабинете», хотя
+  инструмент работает. Теперь оно описывает ответ: сумму, валюту, id и логин аккаунта.
+
 ## [1.8.4] - 2026-11-21
 
 ### Исправлено
@@ -311,7 +318,8 @@
   и lifecycle-действия (activate/stop/delete), статистика, справочники (регионы),
   `raw_request` (escape hatch на любой эндпойнт), пагинация (offset + авто по offset/count).
 
-[Unreleased]: https://github.com/askads/mcp-vk-ads/compare/v1.8.4...HEAD
+[Unreleased]: https://github.com/askads/mcp-vk-ads/compare/v1.8.5...HEAD
+[1.8.5]: https://github.com/askads/mcp-vk-ads/compare/v1.8.4...v1.8.5
 [1.8.4]: https://github.com/askads/mcp-vk-ads/compare/v1.8.3...v1.8.4
 [1.8.3]: https://github.com/askads/mcp-vk-ads/compare/v1.8.2...v1.8.3
 [1.8.2]: https://github.com/askads/mcp-vk-ads/compare/v1.8.1...v1.8.2
